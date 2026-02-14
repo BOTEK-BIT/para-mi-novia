@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+---
+
+<Layout title="San Valentine Zelda">
+	<section class="hero">
+		<h1 class="text-script title">Feliz San Valentín</h1>
+		<p class="subtitle">Una aventura especial te espera...</p>
+		
+		<div class="cards-container">
+			<Card 
+				title="Carta de Amor" 
+				icon="💌" 
+				href="/letter" 
+				delay="0.2s"
+			/>
+			
+			<Card 
+				title="Jugar" 
+				icon="/assets/juego.png" 
+				href="/play" 
+				isMain={true} 
+				delay="0.4s"
+			/>
+			
+			<Card 
+				title="Calendario" 
+				icon="📅" 
+				href="/calendar" 
+				delay="0.6s"
+			/>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-xl);
+		width: 100%;
+	}
+
+	.title {
+		font-size: 5rem;
+		color: var(--color-primary);
+		margin-bottom: -1rem;
+		text-shadow: 2px 2px 4px rgba(248, 117, 170, 0.2);
+		animation: fadeIn 1s ease-out;
+	}
+
+	.subtitle {
+		font-size: 1.25rem;
+		color: #777;
+		margin-bottom: var(--spacing-lg);
+		animation: fadeIn 1.2s ease-out;
+	}
+
+	.cards-container {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-xl);
+		flex-wrap: wrap;
+		perspective: 1000px;
+	}
+
+	@media (max-width: 768px) {
+		.cards-container {
+			flex-direction: column;
+			gap: var(--spacing-lg);
+		}
+		
+		.title {
+			font-size: 3.5rem;
+		}
+	}
+
+	@keyframes fadeIn {
+		from { opacity: 0; transform: translateY(-20px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+</style>

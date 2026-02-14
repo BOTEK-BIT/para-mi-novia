@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Tu Puedes yiyi">
+	<div class="game-container">
+		<a href="/" class="back-link">← Volver al Inicio</a>
+		
+        <div id="game-wrapper">
+			<div id="game"></div>
+        </div>
+        
+        <script is:inline>
+            // EmulatorJS Configuration
+            window.EJS_player = '#game';
+            window.EJS_core = 'n64'; // Nintendo 64 Core
+            window.EJS_gameName = "Zelda: Ocarina of Time";
+            window.EJS_color = '#F875AA'; // Custom Pink Theme
+            window.EJS_startOnLoaded = true;
+            window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+            window.EJS_gameUrl = '/roms/zelda.z64'; // Path to ROM in public folder
+        </script>
+        <script src="https://cdn.emulatorjs.org/stable/data/loader.js" is:inline></script>
+        
+        <div class="instructions">
+            <p class="text-script" style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 0.5rem;">
+                Tu Puedes yiyi
+            </p>
+            <p style="font-size: 1.1rem; opacity: 0.9;">
+                te amo mucho mi amor espero te guste
+            </p>
+        </div>
+	</div>
+</Layout>
+
+<style>
+	.game-container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		height: 100vh;
+        padding-top: var(--spacing-sm);
+	}
+
+	.back-link {
+		align-self: flex-start;
+		color: var(--color-primary);
+		text-decoration: none;
+		font-weight: 500;
+		margin-bottom: var(--spacing-sm);
+        margin-left: var(--spacing-md);
+	}
+
+    #game-wrapper {
+        width: 100%;
+        max-width: 900px; /* Optimal size */
+        height: 600px;
+        background: #000;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: 0 0 50px rgba(248, 117, 170, 0.3);
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .instructions {
+        text-align: center;
+    }
+</style>

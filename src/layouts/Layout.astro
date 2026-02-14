@@ -1,0 +1,124 @@
+---
+import Loader from '../components/Loader.astro';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Una aventura romántica para San Valentín con Zelda: Ocarina of Time." />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		
+		<!-- Google Fonts: Outfit (Modern, Clean) & Great Vibes (Romantic Script) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<Loader />
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		/* Color Palette */
+		--color-primary: #F875AA;    /* Pink */
+		--color-bg-light: #FDEDED;   /* Light Pink */
+		--color-accent-mint: #EDFFF0; /* Mint */
+		--color-accent-blue: #AEDEFC; /* Sky Blue */
+		--color-text: #4A4A4A;       /* Soft Black */
+		--color-white: #FFFFFF;
+
+		/* Fonts */
+		--font-body: 'Outfit', sans-serif;
+		--font-script: 'Great Vibes', cursive;
+
+		/* Spacing */
+		--spacing-sm: 0.5rem;
+		--spacing-md: 1rem;
+		--spacing-lg: 2rem;
+		--spacing-xl: 4rem;
+
+		/* Utils */
+		--border-radius: 16px;
+		--shadow-soft: 0 10px 30px rgba(248, 117, 170, 0.15);
+		--shadow-hover: 0 20px 40px rgba(248, 117, 170, 0.25);
+		--transition: all 0.3s ease;
+	}
+
+	/* Reset & Base Styles */
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	html {
+		font-family: var(--font-body);
+		background-color: var(--color-bg-light);
+		color: var(--color-text);
+		scroll-behavior: smooth;
+		overflow-x: hidden;
+	}
+
+	body {
+		min-height: 100vh;
+		position: relative;
+	}
+
+	main {
+		width: 100%;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: var(--spacing-md);
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+
+	/* Utility Classes */
+	.text-primary { color: var(--color-primary); }
+	.text-script { font-family: var(--font-script); }
+	
+	/* Romantic Background Gradient */
+	body::before {
+		content: '';
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: radial-gradient(circle at top left, var(--color-bg-light), var(--color-accent-mint) 80%);
+		z-index: -1;
+		opacity: 0.6;
+	}
+
+	/* Scrollbar */
+	::-webkit-scrollbar {
+		width: 8px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--color-bg-light);
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--color-primary);
+		border-radius: 4px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #d65d8e;
+	}
+</style>

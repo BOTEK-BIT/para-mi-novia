@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Nuestra Fecha">
+	<div class="calendar-container">
+		<a href="/" class="back-link">← Volver</a>
+		<div class="calendar-card">
+			<h1 class="text-script month">Febrero</h1>
+			<div class="day">14</div>
+			<div class="year">2026</div>
+			<p class="note">Un día para recordar...</p>
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.calendar-container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		animation: zoomIn 0.8s ease-out;
+	}
+
+	.calendar-card {
+		background: #FFF;
+		border-radius: var(--border-radius);
+		padding: var(--spacing-xl) var(--spacing-xl);
+		box-shadow: var(--shadow-soft);
+		text-align: center;
+		border-top: 20px solid var(--color-primary);
+        min-width: 300px;
+	}
+
+	.month {
+		color: var(--color-text);
+		font-size: 4rem;
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.day {
+		font-size: 8rem;
+		font-weight: 700;
+		color: var(--color-primary);
+		line-height: 1;
+	}
+
+	.year {
+		font-size: 2rem;
+		color: #999;
+		margin-bottom: var(--spacing-lg);
+	}
+    
+    .note {
+        font-family: var(--font-script);
+        font-size: 2rem;
+        color: var(--color-primary);
+    }
+
+	.back-link {
+		align-self: flex-start;
+		color: var(--color-primary);
+		text-decoration: none;
+		font-weight: 500;
+		transition: var(--transition);
+        margin-bottom: var(--spacing-md);
+	}
+
+	.back-link:hover {
+		transform: translateX(-5px);
+	}
+
+	@keyframes zoomIn {
+		from { opacity: 0; transform: scale(0.9); }
+		to { opacity: 1; transform: scale(1); }
+	}
+</style>
